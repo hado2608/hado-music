@@ -21,7 +21,11 @@ export function Hero() {
         sizes="100vw"
         className="object-cover object-[center_28%]"
       />
-      <div aria-hidden className="absolute inset-0 bg-black/20" />
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{ backgroundColor: "var(--hero-scrim)" }}
+      />
 
       <Image
         src="/images/image3.jpg"
@@ -39,7 +43,7 @@ export function Hero() {
         className="absolute z-20 origin-left -rotate-[5deg] md:-rotate-[8.93deg]
                    top-[26%] left-[6%] md:top-[30%] md:left-[44%]"
       >
-        <p className="font-serif text-display leading-[0.85] text-[color:var(--brand-pink)] italic whitespace-nowrap">
+        <p className="font-serif text-display leading-[0.85] text-foreground italic whitespace-nowrap">
           {site.name}
         </p>
         <h1 className="font-serif text-subhead text-foreground whitespace-nowrap">

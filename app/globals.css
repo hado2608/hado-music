@@ -197,6 +197,10 @@ a {
   --brand-sand:      #ebcea4;  /* form fields                 */
   --brand-squiggle:  #6cfce9;  /* nav hover underline + focus */
   --brand-rose:      #b7727c;  /* subdued text on charcoal    */
+
+  /* Darkens the hero photo so the name and tagline stay legible.
+     Raise the alpha to dim the photo further, lower it to show more. */
+  --hero-scrim: rgb(0 0 0 / 45%);
 }
 
 /* ──────────────────────────────────────────────────────────────────────

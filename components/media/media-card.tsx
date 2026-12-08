@@ -89,7 +89,9 @@ export function MediaCard({ item }: { item: MediaItem }) {
         {item.type === "tiktok" && playing && id && (
           <iframe
             title={item.alt}
-            src={`https://www.tiktok.com/embed/v2/${id}?autoplay=1&loop=1&controls=0`}
+            // player/v1 is the bare player. embed/v2 wraps the video in
+            // TikTok's white card with avatar, caption and share buttons.
+            src={`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&closed_caption=0&description=0&music_info=0&rel=0&native_context_menu=0`}
             loading="lazy"
             allow="autoplay; encrypted-media"
             className="absolute inset-0 size-full border-0"

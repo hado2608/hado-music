@@ -2,7 +2,8 @@ import type { MediaItem } from "./types";
 
 /**
  * To add a clip: copy a block, paste the TikTok URL, pick a shape, write alt
- * text. Then run `npm run thumbnails` to pull its cover image locally.
+ * text. Then drop its cover image in public/images/media/ and point
+ * `thumbnail` at it.
  *
  * shape controls how much grid it takes:
  *   "wide"   landscape        "tall"  portrait
@@ -14,7 +15,7 @@ export const media: MediaItem[] = [
     src: "https://www.tiktok.com/@hatchalatte_/video/7612694937074666765",
     thumbnail: "/images/media/7612694937074666765.jpg",
     shape: "wide",
-    alt: "Ha Do singing into a microphone at a club",
+    alt: "Ha Do singing “You Go To My Head” live with a guitarist",
     featured: true,
   },
   {
@@ -22,7 +23,7 @@ export const media: MediaItem[] = [
     src: "https://www.tiktok.com/@hatchalatte_/video/7595379215466253582",
     thumbnail: "/images/media/7595379215466253582.jpg",
     shape: "square",
-    alt: "Ha Do performing “Save Your Love For Me”",
+    alt: "Ha Do performing “Save Your Love For Me” with bass and flute",
     featured: true,
   },
   {
@@ -30,7 +31,7 @@ export const media: MediaItem[] = [
     src: "https://www.tiktok.com/@hatchalatte_/video/7624907941530864910",
     thumbnail: "/images/media/7624907941530864910.jpg",
     shape: "tall",
-    alt: "Ha Do talking about learning to scat",
+    alt: "Ha Do talking to camera: learning scatting, part 2",
     featured: true,
   },
   {
@@ -45,20 +46,13 @@ export const media: MediaItem[] = [
     src: "https://www.tiktok.com/@hatchalatte_/video/7617330022491213070",
     thumbnail: "/images/media/7617330022491213070.jpg",
     shape: "banner",
-    alt: "Ha Do rehearsing with a pianist",
+    alt: "Ha Do talking to camera: scatting journal, part 3",
   },
   {
     type: "tiktok",
     src: "https://www.tiktok.com/@hatchalatte_/video/7615036019380964622",
     thumbnail: "/images/media/7615036019380964622.jpg",
     shape: "tall",
-    alt: "Ha Do singing a jazz standard",
-  },
-  {
-    type: "tiktok",
-    src: "https://www.tiktok.com/@hatchalatte_/video/7596739905091423502",
-    thumbnail: "/images/media/7596739905091423502.jpg",
-    shape: "wide",
-    alt: "Ha Do performing live with her quartet",
+    alt: "Ha Do talking to camera: learning scatting, part 2",
   },
 ];
