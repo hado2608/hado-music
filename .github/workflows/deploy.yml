@@ -1,18 +1,14 @@
 name: Deploy to GitHub Pages
 
-# PAUSED. This workflow built a static export and published ./out to
-# GitHub Pages. The site no longer uses `output: "export"` (it disabled
-# image optimization, Server Actions, and show-list revalidation), so
-# there is no ./out to upload and this job would fail on every push.
+# Builds a static export and publishes ./out to GitHub Pages.
 #
-# hado2608.github.io/hado-music keeps serving the last successful deploy
-# until the site is live on Vercel. To publish from Pages again you would
-# have to restore basePath and static export in next.config.ts.
-#
-# Re-enable by uncommenting the push trigger below.
+# NEXT_PUBLIC_BASE_PATH must match the repo name, because the site is
+# served from hado2608.github.io/<repo>. next.config.ts reads it for
+# `basePath`, and lib/image-loader.ts and lib/utils.ts `asset()` read it
+# for every file in public/. Rename the repo and this changes too.
 on:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -40,6 +36,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /hado-music
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

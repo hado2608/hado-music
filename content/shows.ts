@@ -4,9 +4,9 @@ import type { Show } from "./types";
  * To add a date: copy a block and change the values. Dates are ISO
  * (YYYY-MM-DD). Past shows move to the archive on their own.
  *
- * NOTE: that automatic rollover depends on the page revalidating. Do not
- * re-add `output: "export"` to next.config.ts or the list freezes at build
- * time.
+ * NOTE: the site is a static export, so a date moves to "Previously" at
+ * BUILD time, not on a timer. A date that has just passed stays put until
+ * the next push to main rebuilds the site.
  */
 export const shows: Show[] = [
   {

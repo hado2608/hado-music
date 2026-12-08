@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, asset } from "@/lib/utils";
 import type { MediaItem } from "@/content/types";
 
 function tikTokId(src: string) {
@@ -56,8 +56,8 @@ export function MediaCard({ item }: { item: MediaItem }) {
       {isVideo ? (
         <video
           ref={videoRef}
-          src={item.src}
-          poster={item.thumbnail}
+          src={asset(item.src)}
+          poster={item.thumbnail ? asset(item.thumbnail) : undefined}
           loop
           muted
           playsInline
