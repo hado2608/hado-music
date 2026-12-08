@@ -25,23 +25,25 @@ export function MediaCard({ item }: { item: MediaItem }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Only preview on hover where hovering is real. On touch the first tap
-  // used to fire a synthetic mouseenter and swallow the click.
+  // would otherwise fire a synthetic mouseenter and swallow the click.
   useEffect(() => {
     setHoverCapable(
       window.matchMedia("(hover: hover) and (pointer: fine)").matches,
     );
   }, []);
 
-  const id = item.type === "tiktok" ? tikTokId(item.src) : "";
+  const isVideo = item.type === "video";
+  const id = isVideo ? "" : tikTokId(item.src);
 
-  const start = () => {
-    if (!hoverCapable) return;
+  // Self-hosted clips play in place. TikTok clips open on TikTok.
+  const link = item.href ?? (isVideo ? undefined : item.src);
+
+  const play = () => {
     setPlaying(true);
     videoRef.current?.play().catch(() => {});
   };
 
   const stop = () => {
-    if (!hoverCapable) return;
     setPlaying(false);
     if (videoRef.current) {
       videoRef.current.pause();
@@ -49,65 +51,93 @@ export function MediaCard({ item }: { item: MediaItem }) {
     }
   };
 
-  return (
-    <a
-      href={item.src}
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseEnter={start}
-      onMouseLeave={stop}
-      className={cn(
-        "group border-border focus-visible:ring-ring relative block overflow-hidden border",
-        "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+  const shell = cn(
+    "group border-border focus-visible:ring-ring relative block w-full overflow-hidden border",
+    "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none",
+  );
+
+  const body = (
+    <AspectRatio ratio={ratios[item.shape]}>
+      {isVideo ? (
+        <video
+          ref={videoRef}
+          src={item.src}
+          poster={item.thumbnail}
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-label={item.alt}
+          className="size-full object-cover"
+        />
+      ) : (
+        <>
+          {item.thumbnail && (
+            <Image
+              src={item.thumbnail}
+              alt={item.alt}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className={cn(
+                "object-cover transition-opacity duration-300",
+                playing && "opacity-0",
+              )}
+            />
+          )}
+          {playing && id && (
+            <iframe
+              title={item.alt}
+              // player/v1 is the bare player. embed/v2 wraps the video in
+              // TikTok's white card with avatar, caption and share buttons.
+              src={`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&closed_caption=0&description=0&music_info=0&rel=0&native_context_menu=0`}
+              loading="lazy"
+              allow="autoplay; encrypted-media"
+              className="absolute inset-0 size-full border-0"
+            />
+          )}
+        </>
       )}
+
+      {/* Touch devices get something to aim at. */}
+      {!hoverCapable && !playing && (
+        <span
+          aria-hidden
+          className="bg-background/60 text-foreground absolute right-3 bottom-3 grid size-10 place-items-center rounded-full backdrop-blur"
+        >
+          <Play className="size-4 fill-current" />
+        </span>
+      )}
+    </AspectRatio>
+  );
+
+  const hoverProps = hoverCapable
+    ? { onMouseEnter: play, onMouseLeave: stop }
+    : {};
+
+  // A link out needs an anchor; a clip that plays in place needs a button.
+  if (link) {
+    return (
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={shell}
+        {...hoverProps}
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={playing ? `Pause: ${item.alt}` : `Play: ${item.alt}`}
+      onClick={() => (playing ? stop() : play())}
+      className={cn(shell, "cursor-pointer")}
+      {...hoverProps}
     >
-      <AspectRatio ratio={ratios[item.shape]}>
-        {item.thumbnail && (
-          <Image
-            src={item.thumbnail}
-            alt={item.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={cn(
-              "object-cover transition-opacity duration-300",
-              playing && "opacity-0",
-            )}
-          />
-        )}
-
-        {item.type === "video" && (
-          <video
-            ref={videoRef}
-            src={item.src}
-            loop
-            muted
-            playsInline
-            className="size-full object-cover"
-          />
-        )}
-
-        {item.type === "tiktok" && playing && id && (
-          <iframe
-            title={item.alt}
-            // player/v1 is the bare player. embed/v2 wraps the video in
-            // TikTok's white card with avatar, caption and share buttons.
-            src={`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&closed_caption=0&description=0&music_info=0&rel=0&native_context_menu=0`}
-            loading="lazy"
-            allow="autoplay; encrypted-media"
-            className="absolute inset-0 size-full border-0"
-          />
-        )}
-
-        {/* Touch devices get something to aim at. */}
-        {!hoverCapable && (
-          <span
-            aria-hidden
-            className="bg-background/60 text-foreground absolute right-3 bottom-3 grid size-10 place-items-center rounded-full backdrop-blur"
-          >
-            <Play className="size-4 fill-current" />
-          </span>
-        )}
-      </AspectRatio>
-    </a>
+      {body}
+    </button>
   );
 }

@@ -45,12 +45,16 @@ export interface Show {
 }
 
 export interface MediaItem {
+  /** "tiktok" embeds and links out; "video" plays a self-hosted file in place. */
   type: "tiktok" | "video";
   /** TikTok URL, or a path like "/videos/clip.mp4". */
   src: string;
   shape: Shape;
   alt: string;
+  /** Poster frame. Required in practice for "video" so nothing shows black. */
   thumbnail?: string;
+  /** Overrides where a click goes. Omit on "video" to play in place. */
+  href?: string;
   featured?: boolean;
 }
 
