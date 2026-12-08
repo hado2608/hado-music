@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { Section } from "@/components/layout/section";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { MediaGrid } from "@/components/media/media-grid";
-import { media } from "@/content/media";
 import { album, hasAlbum } from "@/content/album";
-import { hasLinks } from "@/content/links";
 
 export const metadata: Metadata = { title: "Music" };
 
@@ -38,23 +35,6 @@ export default function MusicPage() {
         </Section>
       )}
 
-      <Section surface="charcoal" className={hasAlbum() ? undefined : "pt-32"}>
-        <Container>
-          <SectionHeading
-            as={hasAlbum() ? "h2" : "h1"}
-            star="pink"
-            subtitle="See Ha in her element!"
-          >
-            Media
-          </SectionHeading>
-          <MediaGrid items={media} />
-          {!hasAlbum() && !hasLinks() && (
-            <p className="text-muted-foreground mt-12 text-lead">
-              Album details and streaming links are on their way.
-            </p>
-          )}
-        </Container>
-      </Section>
     </>
   );
 }

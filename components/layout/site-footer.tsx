@@ -50,7 +50,9 @@ export function SiteFooter() {
 
         <div className="text-center font-sans text-base">
           <p className="font-bold">@{site.copyrightYear} {site.name}</p>
-          <p className="text-accent italic">{site.footerNote}</p>
+          {site.footerNote && (
+            <p className="text-accent italic">{site.footerNote}</p>
+          )}
         </div>
       </Container>
     </footer>

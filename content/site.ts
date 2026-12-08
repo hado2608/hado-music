@@ -8,7 +8,8 @@ export const site = {
   /** Single source for metadataBase, canonical and OG URLs. */
   url: "https://hado2608.github.io/hado-music",
   copyrightYear: 2026,
-  footerNote: "handcoded with Trader Joe's hot honey popcorn",
+  /** Small italic line under the copyright. Leave empty to hide it. */
+  footerNote: "",
 };
 
 export const socials: SocialLink[] = [
@@ -21,7 +22,8 @@ export const socials: SocialLink[] = [
  * until they have real content, so the nav never offers an empty room.
  */
 export const nav: NavItem[] = [
-  { label: "music", href: "/music", enabled: true },
+  // Turn on once album.ts has a title — the page is empty until then.
+  { label: "music", href: "/music", enabled: false },
   { label: "shows", href: "/shows", enabled: false },
   { label: "about", href: "/about", enabled: true },
   { label: "press", href: "/press", enabled: false },

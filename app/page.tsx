@@ -15,8 +15,6 @@ import { media } from "@/content/media";
  * its own page, rather than the whole site in one scroll.
  */
 export default function HomePage() {
-  const featured = media.filter((m) => m.featured).slice(0, 3);
-
   return (
     <>
       <Hero />
@@ -48,12 +46,7 @@ export default function HomePage() {
           <SectionHeading star="pink" subtitle="See Ha in her element!">
             Media
           </SectionHeading>
-          <MediaGrid items={featured} />
-          <div className="mt-10">
-            <Button asChild variant="link" className="px-0 text-lead">
-              <Link href="/music">See all clips →</Link>
-            </Button>
-          </div>
+          <MediaGrid items={media} />
         </Container>
       </Section>
 
