@@ -18,13 +18,13 @@ const MEDIA_ITEMS: {
   alt?: string;
   left: number; top: number; w: number; h: number;
 }[] = [
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7612694937074666765", left: 104, top: 135, w: 426, h: 301 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7595379215466253582", left: 102, top: 468, w: 452, h: 469 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7624907941530864910", left: 573, top: 241, w: 298, h: 469 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7604302076591541518", left: 890, top: 308, w: 452, h: 469 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7617330022491213070", left: 99,  top: 976, w: 452, h: 242 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7615036019380964622", left: 573, top: 751, w: 298, h: 469 },
-  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7596739905091423502", left: 888, top: 821, w: 452, h: 399 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7612694937074666765", thumbnail: "/hado-music/images/media/7612694937074666765.jpg", left: 104, top: 135, w: 426, h: 301 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7595379215466253582", thumbnail: "/hado-music/images/media/7595379215466253582.jpg", left: 102, top: 468, w: 452, h: 469 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7624907941530864910", thumbnail: "/hado-music/images/media/7624907941530864910.jpg", left: 573, top: 241, w: 298, h: 469 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7604302076591541518", thumbnail: "/hado-music/images/media/7604302076591541518.jpg", left: 890, top: 308, w: 452, h: 469 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7617330022491213070", thumbnail: "/hado-music/images/media/7617330022491213070.jpg", left: 99,  top: 976, w: 452, h: 242 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7615036019380964622", thumbnail: "/hado-music/images/media/7615036019380964622.jpg", left: 573, top: 751, w: 298, h: 469 },
+  { type: "tiktok", src: "https://www.tiktok.com/@hatchalatte_/video/7596739905091423502", thumbnail: "/hado-music/images/media/7596739905091423502.jpg", left: 888, top: 821, w: 452, h: 399 },
 ];
 
 export default function Page() {
@@ -60,8 +60,8 @@ export default function Page() {
         {/* Riso texture — animated slow drift */}
         <div className="riso-animated" style={{
           position: "absolute", width: 1920, height: 1080, left: -188, top: -150,
-          backgroundImage: "url('/hado-music/images/riso-texture.png')",
-          backgroundSize: "337px 449px",
+          backgroundImage: "url('/hado-music/images/riso-texture.jpg')",
+          backgroundSize: "336px 449px",
           backgroundPosition: "top left",
           mixBlendMode: "soft-light",
           opacity: 0.25,
@@ -164,7 +164,7 @@ export default function Page() {
                     What sets Ha apart is the warmth she brings to the bandstand — an intimate, unhurried presence that makes traditional jazz feel both timeless and personal. Her sound carries the elegance of the standards she loves alongside a sweetness that is entirely her own.
                   </p>
                   <p style={{ margin: "16px 0 0", fontWeight: 700 }}>
-                    She is currently working toward her debut album coming out this May :)
+                    Her debut album arrives February 2027 :)
                   </p>
                 </div>
               </div>
@@ -269,52 +269,21 @@ export default function Page() {
             </button>
           </div>
 
-          {/* "or fill out this form:" — left-aligned to "C" */}
-          <p style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 24, color: "#262321", lineHeight: 1.3, margin: "0 0 32px" }}>
-            or fill out this form:
-          </p>
-
-          {/* Form */}
-          <form
-            action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST"
-            style={{ width: 610, display: "flex", flexDirection: "column", gap: 24, marginBottom: 64 }}
+          {/* Email CTA — replaces the form until the Vercel move brings a real handler */}
+          <a
+            href="mailto:hado.sings@gmail.com"
+            style={{
+              display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
+              backgroundColor: "#63ab9e", border: "1px solid #ebcea4", padding: "14px 28px",
+              marginBottom: 64, cursor: "pointer",
+            }}
           >
-            <div style={{ backgroundColor: "#ebcea4", border: "1px solid #655f5b", borderRadius: 4, padding: "12px 16px" }}>
-              <input
-                type="text"
-                name="name"
-                placeholder="Name"
-                required
-                style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 18, color: "#655f5b", background: "transparent", border: "none", outline: "none", width: "100%" }}
-              />
-            </div>
-            <div style={{ backgroundColor: "#ebcea4", border: "1px solid #655f5b", borderRadius: 4, padding: "12px 16px" }}>
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required
-                style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 18, color: "#655f5b", background: "transparent", border: "none", outline: "none", width: "100%" }}
-              />
-            </div>
-            <div style={{ backgroundColor: "#ebcea4", border: "1px solid #655f5b", borderRadius: 4, padding: "12px 16px", height: 167 }}>
-              <textarea
-                name="message"
-                placeholder="Message"
-                required
-                style={{ fontFamily: "'Instrument Sans', sans-serif", fontSize: 18, color: "#655f5b", background: "transparent", border: "none", outline: "none", width: "100%", height: "100%", resize: "none" }}
-              />
-            </div>
-            <button
-              type="submit"
-              style={{ backgroundColor: "#63ab9e", border: "1px solid #ebcea4", borderRadius: 0, padding: "10px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 4 }}
-            >
-              <span style={{ fontFamily: "'Instrument Sans', sans-serif", fontWeight: 500, fontSize: 18, color: "#ebcea4" }}>Send</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hado-music/images/send.svg" alt="" style={{ width: 24, height: 24 }} />
-            </button>
-          </form>
+            <span style={{ fontFamily: "'Instrument Sans', sans-serif", fontWeight: 500, fontSize: 20, color: "#ebcea4" }}>
+              Email me
+            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hado-music/images/send.svg" alt="" style={{ width: 24, height: 24 }} />
+          </a>
 
           </div>{/* end 610px wrapper */}
 
