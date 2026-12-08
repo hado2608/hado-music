@@ -25,6 +25,9 @@ export function Section({
       className={cn(
         surfaces[surface],
         "section-container relative scroll-mt-20 bg-background text-foreground",
+        // Each band fills the viewport. `flex-col justify-center` centres
+        // short content; taller content just grows past 100svh.
+        "flex min-h-svh flex-col justify-center",
         "py-16 md:py-24",
         className,
       )}

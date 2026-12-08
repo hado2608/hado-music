@@ -1,7 +1,5 @@
 /** Shared shapes for everything under content/. A typo here is a build error. */
 
-export type Shape = "wide" | "tall" | "square" | "banner";
-
 export interface NavItem {
   label: string;
   href: string;
@@ -54,7 +52,10 @@ export interface MediaItem {
   type: "tiktok" | "instagram" | "video";
   /** TikTok or Instagram post URL, or a path like "/videos/clip.mp4". */
   src: string;
-  shape: Shape;
+  /** The thumbnail's real pixel size. Keeps the masonry from jumping while
+   *  images load. ./scripts/measure-media.sh fills these in. */
+  w: number;
+  h: number;
   alt: string;
   /** Poster frame. Required in practice for "video" so nothing shows black. */
   thumbnail?: string;

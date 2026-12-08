@@ -3,17 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { cn } from "@/lib/utils";
-import type { MediaItem, Shape } from "@/content/types";
-
-/** Ratios lifted from the original Figma slots, so proportions are unchanged. */
-const ratios: Record<Shape, number> = {
-  wide: 426 / 301,
-  tall: 298 / 469,
-  square: 452 / 469,
-  banner: 452 / 242,
-};
+import type { MediaItem } from "@/content/types";
 
 function tikTokId(src: string) {
   return src.match(/video\/(\d+)/)?.[1] ?? "";
@@ -61,7 +52,7 @@ export function MediaCard({ item }: { item: MediaItem }) {
   );
 
   const body = (
-    <AspectRatio ratio={ratios[item.shape]}>
+    <div className="relative w-full" style={{ aspectRatio: `${item.w} / ${item.h}` }}>
       {isVideo ? (
         <video
           ref={videoRef}
@@ -80,10 +71,11 @@ export function MediaCard({ item }: { item: MediaItem }) {
             <Image
               src={item.thumbnail}
               alt={item.alt}
-              fill
+              width={item.w}
+              height={item.h}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className={cn(
-                "object-cover transition-opacity duration-300",
+                "size-full object-cover transition-opacity duration-300",
                 playing && "opacity-0",
               )}
             />
@@ -111,7 +103,7 @@ export function MediaCard({ item }: { item: MediaItem }) {
           <Play className="size-4 fill-current" />
         </span>
       )}
-    </AspectRatio>
+    </div>
   );
 
   const hoverProps = hoverCapable

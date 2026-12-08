@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/layout/section";
@@ -6,7 +5,6 @@ import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { MediaGrid } from "@/components/media/media-grid";
 import { ContactBlock } from "@/components/sections/contact-block";
-import { Button } from "@/components/ui/button";
 import { bio } from "@/content/bio";
 import { media } from "@/content/media";
 
@@ -24,10 +22,14 @@ export default function HomePage() {
           <div className="grid items-center gap-12 md:grid-cols-[1.6fr_1fr]">
             <div>
               <SectionHeading>About</SectionHeading>
-              <p className="text-body max-w-[60ch]">{bio.long[0]}</p>
-              <Button asChild variant="link" className="mt-4 px-0 text-lead">
-                <Link href="/about">Read more →</Link>
-              </Button>
+              <div className="space-y-4">
+                {bio.long.map((para) => (
+                  <p key={para.slice(0, 32)} className="text-body max-w-[60ch]">
+                    {para}
+                  </p>
+                ))}
+                {bio.note && <p className="text-body font-bold">{bio.note}</p>}
+              </div>
             </div>
             <Image
               src="/images/about-photo.jpg"
@@ -43,9 +45,7 @@ export default function HomePage() {
 
       <Section surface="charcoal">
         <Container>
-          <SectionHeading star="pink" subtitle="See Ha in her element!">
-            Media
-          </SectionHeading>
+          <SectionHeading star="pink">Media</SectionHeading>
           <MediaGrid items={media} />
         </Container>
       </Section>
