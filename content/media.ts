@@ -1,8 +1,8 @@
 import type { MediaItem } from "./types";
 
 /**
- * To add a clip: copy a block, paste the TikTok URL, pick a shape, write alt
- * text. Then drop its cover image in public/images/media/ and point
+ * To add a clip: copy a block, paste the TikTok or Instagram URL, pick a
+ * shape, write alt text. Then drop its cover image in public/images/media/ and point
  * `thumbnail` at it.
  *
  * shape controls how much grid it takes:
@@ -10,6 +10,14 @@ import type { MediaItem } from "./types";
  *   "square" even             "banner" short and wide
  */
 export const media: MediaItem[] = [
+  {
+    type: "instagram",
+    src: "https://www.instagram.com/p/DgoB2QLvs-X/",
+    thumbnail: "/images/media/DgoB2QLvs-X.jpg",
+    shape: "tall",
+    alt: "Ha Do singing in a red dress with a band at Red Pavilion",
+    featured: true,
+  },
   {
     type: "tiktok",
     src: "https://www.tiktok.com/@hatchalatte_/video/7612694937074666765",

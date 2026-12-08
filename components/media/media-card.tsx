@@ -33,12 +33,16 @@ export function MediaCard({ item }: { item: MediaItem }) {
   }, []);
 
   const isVideo = item.type === "video";
-  const id = isVideo ? "" : tikTokId(item.src);
+  const isTikTok = item.type === "tiktok";
+  const id = isTikTok ? tikTokId(item.src) : "";
 
   // Self-hosted clips play in place. TikTok clips open on TikTok.
   const link = item.href ?? (isVideo ? undefined : item.src);
 
   const play = () => {
+    // Instagram has no inline preview — its embed cannot be stripped of
+    // the surrounding card, so the poster just links out.
+    if (item.type === "instagram") return;
     setPlaying(true);
     videoRef.current?.play().catch(() => {});
   };

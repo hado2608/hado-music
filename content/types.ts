@@ -45,9 +45,14 @@ export interface Show {
 }
 
 export interface MediaItem {
-  /** "tiktok" embeds and links out; "video" plays a self-hosted file in place. */
-  type: "tiktok" | "video";
-  /** TikTok URL, or a path like "/videos/clip.mp4". */
+  /**
+   * "tiktok"    embeds on hover and links out
+   * "instagram" static poster that links out — Instagram's embed is a white
+   *             card with header, likes and caption, with no way to turn it off
+   * "video"     plays a self-hosted file in place
+   */
+  type: "tiktok" | "instagram" | "video";
+  /** TikTok or Instagram post URL, or a path like "/videos/clip.mp4". */
   src: string;
   shape: Shape;
   alt: string;
