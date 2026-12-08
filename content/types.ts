@@ -1,0 +1,69 @@
+/** Shared shapes for everything under content/. A typo here is a build error. */
+
+export type Shape = "wide" | "tall" | "square" | "banner";
+
+export interface NavItem {
+  label: string;
+  href: string;
+  /** Hidden from navigation while false — use for pages with no content yet. */
+  enabled: boolean;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
+export interface Track {
+  n: number;
+  title: string;
+  duration?: string;
+}
+
+export interface Album {
+  title: string;
+  /** ISO date, e.g. "2027-02-14". */
+  releaseDate: string;
+  cover?: { src: string; alt: string };
+  presaveUrl?: string;
+  blurb?: string;
+  tracklist: Track[];
+  credits?: { role: string; name: string }[];
+  /** Flips every "Pre-save" to "Listen now" without a layout change. */
+  isOut: boolean;
+}
+
+export interface Show {
+  /** ISO date, e.g. "2027-02-08". */
+  date: string;
+  time?: string;
+  venue: string;
+  city: string;
+  ticketUrl?: string;
+  note?: string;
+  soldOut?: boolean;
+}
+
+export interface MediaItem {
+  type: "tiktok" | "video";
+  /** TikTok URL, or a path like "/videos/clip.mp4". */
+  src: string;
+  shape: Shape;
+  alt: string;
+  thumbnail?: string;
+  featured?: boolean;
+}
+
+export interface PressQuote {
+  quote: string;
+  source: string;
+  url?: string;
+}
+
+export interface PressPhoto {
+  src: string;
+  alt: string;
+  credit?: string;
+  downloadUrl: string;
+  dimensions: string;
+}

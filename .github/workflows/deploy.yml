@@ -1,8 +1,18 @@
 name: Deploy to GitHub Pages
 
+# PAUSED. This workflow built a static export and published ./out to
+# GitHub Pages. The site no longer uses `output: "export"` (it disabled
+# image optimization, Server Actions, and show-list revalidation), so
+# there is no ./out to upload and this job would fail on every push.
+#
+# hado2608.github.io/hado-music keeps serving the last successful deploy
+# until the site is live on Vercel. To publish from Pages again you would
+# have to restore basePath and static export in next.config.ts.
+#
+# Re-enable by uncommenting the push trigger below.
 on:
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   workflow_dispatch:
 
 permissions:
