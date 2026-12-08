@@ -29,6 +29,7 @@ const MEDIA_ITEMS: {
 
 export default function Page() {
   const [copied, setCopied] = useState(false);
+  const [showSocial, setShowSocial] = useState(false);
 
   function copyEmail() {
     navigator.clipboard?.writeText("hado.sings@gmail.com");
@@ -88,19 +89,24 @@ export default function Page() {
                 <span style={{ color: "rgba(213,196,168,0.3)" }}>x</span>
                 <a href="#media" className="nav-link" style={{ color: "#d5c4a8" }}>media</a>
                 <span style={{ color: "rgba(213,196,168,0.3)" }}>x</span>
-                <a href="#contact" className="nav-link" style={{ color: "#d5c4a8" }}>contact</a>
+                  <div
+                    style={{ position: "relative" }}
+                    onMouseEnter={() => setShowSocial(true)}
+                    onMouseLeave={() => setShowSocial(false)}
+                  >
+                    <a href="#contact" className="nav-link" style={{ color: "#d5c4a8" }}>contact</a>
+                    {showSocial && (
+                      <div style={{ position: "absolute", top: "100%", left: 0, display: "flex", flexDirection: "column", gap: 4, paddingTop: 4 }}>
+                        <a href="https://www.instagram.com/hado.sings/" target="_blank" rel="noopener noreferrer" className="nav-link" style={{ color: "#d5c4a8", fontSize: 50, fontFamily: "'Instrument Serif', serif" }}>instagram</a>
+                        <a href="https://www.tiktok.com/@hatchalatte_/" target="_blank" rel="noopener noreferrer" className="nav-link" style={{ color: "#d5c4a8", fontSize: 50, fontFamily: "'Instrument Serif', serif" }}>tiktok</a>
+                      </div>
+                    )}
+                  </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Small decoration above head — node 18:932 */}
-        <div style={{ position: "absolute", left: 650, top: 291, width: 54, height: 42 }}>
-          <div style={{ position: "absolute", inset: "-2.4% -1.84%" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/hado-music/images/deco-small.svg" alt="" aria-hidden style={{ width: "100%", height: "100%", display: "block" }} />
-          </div>
-        </div>
       </section>
 
       {/* ─── ABOUT ─── */}
@@ -152,7 +158,7 @@ export default function Page() {
                 </p>
                 <div style={{ fontFamily: "'Instrument Sans', sans-serif", fontWeight: 500, fontSize: 18, lineHeight: 1.3 }}>
                   <p style={{ margin: 0 }}>
-                    Ha Do is a jazz vocalist based in New York City whose relationship with music spans nearly two decades — beginning with traditional Vietnamese singing at age six, moving through classical training, and arriving at jazz with a voice shaped by all of it. She studied under mezzo-soprano Laura Nichols and choral conductor Michael McGaghie at Macalester College, and has since deepened her jazz practice under acclaimed vocalist Anais Reno, collaborating with established musicians across the NYC scene.
+                    Ha Do is a jazz vocalist based in New York City whose relationship with music spans nearly two decades — beginning with traditional Vietnamese singing at age six, moving through classical training, and arriving at jazz with a voice shaped by all of it. She studied under mezzo-soprano Laura Nichols and choral conductor Michael McGaghie at Macalester College, and has since deepened her jazz practice under acclaimed vocalist Anaïs Reno, collaborating with established musicians across the NYC scene.
                   </p>
                   <p style={{ margin: "16px 0 0" }}>
                     What sets Ha apart is the warmth she brings to the bandstand — an intimate, unhurried presence that makes traditional jazz feel both timeless and personal. Her sound carries the elegance of the standards she loves alongside a sweetness that is entirely her own.
