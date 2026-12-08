@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Hero } from "@/components/sections/hero";
+import { Dates } from "@/components/sections/dates";
 import { Section } from "@/components/layout/section";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { MediaGrid } from "@/components/media/media-grid";
-import { ContactBlock } from "@/components/sections/contact-block";
 import { bio } from "@/content/bio";
 import { media } from "@/content/media";
 
@@ -16,6 +16,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+
+      <Dates />
 
       <Section surface="cream">
         <Container>
@@ -47,13 +49,6 @@ export default function HomePage() {
         <Container>
           <SectionHeading star="pink">Media</SectionHeading>
           <MediaGrid items={media} />
-        </Container>
-      </Section>
-
-      <Section surface="teal">
-        <Container>
-          <SectionHeading>Contact</SectionHeading>
-          <ContactBlock />
         </Container>
       </Section>
     </>
