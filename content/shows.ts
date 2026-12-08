@@ -8,7 +8,19 @@ import type { Show } from "./types";
  * re-add `output: "export"` to next.config.ts or the list freezes at build
  * time.
  */
-export const shows: Show[] = [];
+export const shows: Show[] = [
+  {
+    date: "2026-10-24",
+    venue: "Moondog HIFI",
+    city: "Brooklyn, NY",
+    note: "with the Alvin Liao Trio",
+  },
+  {
+    date: "2026-06-24",
+    venue: "Moondog HIFI",
+    city: "Brooklyn, NY",
+  },
+];
 
 const startOfToday = () => {
   const d = new Date();

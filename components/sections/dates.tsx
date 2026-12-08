@@ -4,12 +4,6 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { upcomingShows, pastShows } from "@/content/shows";
 import type { Show } from "@/content/types";
 
-const month = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
-
 const day = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
     month: "short",
@@ -24,13 +18,16 @@ function DateRow({ show, past = false }: { show: Show; past?: boolean }) {
       <span
         className={`font-serif text-lead w-full shrink-0 sm:w-[11rem] ${past ? "opacity-70" : ""}`}
       >
-        {past ? month(show.date) : day(show.date)}
+        {day(show.date)}
       </span>
       <span className="font-sans text-body w-full shrink-0 font-bold sm:w-[16rem]">
         {show.venue}
         {show.soldOut && " — sold out"}
       </span>
-      <span className="font-sans text-body grow opacity-70">{show.city}</span>
+      <span className="font-sans text-body grow opacity-70">
+        {show.city}
+        {show.note && <span className="italic"> — {show.note}</span>}
+      </span>
       {show.ticketUrl && !show.soldOut && (
         <a
           href={show.ticketUrl}
