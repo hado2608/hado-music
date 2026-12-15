@@ -59,8 +59,8 @@ export function Hero() {
       */}
       <div
         className="absolute z-20 origin-center -rotate-[5deg] md:-rotate-[8.93deg]
-                   top-[26%] left-[6%] right-[6%] text-center
-                   md:top-[28%] md:left-1/2 md:right-auto md:-translate-x-1/2"
+                   top-1/2 -translate-y-1/2 left-[6%] right-[6%] text-center
+                   md:left-1/2 md:right-auto md:-translate-x-1/2"
       >
         <p className="font-serif text-display leading-[0.85] text-foreground italic">
           {site.name}
