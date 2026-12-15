@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "./container";
+import { CopyEmail } from "./copy-email";
 import { site, socials, visibleNav } from "@/content/site";
 
 /**
@@ -9,7 +10,10 @@ import { site, socials, visibleNav } from "@/content/site";
  */
 export function SiteFooter() {
   return (
-    <footer className="surface-teal bg-background text-foreground">
+    <footer
+      id="contact"
+      className="surface-teal bg-background text-foreground scroll-mt-20"
+    >
       <Container className="flex flex-col items-start justify-between gap-10 py-12 md:flex-row md:items-center">
         <div className="shrink-0">
           <h2 className="font-serif text-subhead leading-none">Contact</h2>
@@ -19,12 +23,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col items-start gap-3 md:items-end">
-          <a
-            href={`mailto:${site.email}`}
-            className="font-serif text-lead leading-tight border-b-2 border-current pb-1 md:text-[clamp(1.5rem,2.4cqw,2.125rem)]"
-          >
-            {site.email}
-          </a>
+          <CopyEmail className="font-serif text-lead leading-tight md:text-[clamp(1.5rem,2.4cqw,2.125rem)]" />
           <div className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-body">
             {socials.map((s) => (
               <a

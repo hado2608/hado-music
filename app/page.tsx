@@ -20,7 +20,7 @@ export default function HomePage() {
 
       <Dates />
 
-      <Section surface="cream">
+      <Section surface="cream" id="about">
         <Container>
           <div className="grid items-center gap-12 md:grid-cols-[1.6fr_1fr]">
             <div>
@@ -52,7 +52,7 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Section surface="charcoal">
+      <Section surface="charcoal" id="media">
         <Container>
           <SectionHeading star="accent">Media</SectionHeading>
           <MediaGrid items={media} />
