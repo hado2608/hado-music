@@ -20,6 +20,16 @@ export const shows: Show[] = [
     venue: "Moondog HIFI",
     city: "Brooklyn, NY",
   },
+  {
+    date: "2026-06-09",
+    venue: "Shrine",
+    city: "Harlem, NY",
+  },
+  {
+    date: "2026-05-17",
+    venue: "Shrine",
+    city: "Harlem, NY",
+  },
 ];
 
 const startOfToday = () => {
