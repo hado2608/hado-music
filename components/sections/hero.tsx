@@ -26,14 +26,29 @@ export function Hero() {
         style={{ backgroundColor: "var(--hero-scrim)" }}
       />
 
-      <Image
-        src="/images/image3.jpg"
-        alt=""
+      {/*
+        Texture wash, turned on its side. Rotating a `fill` image swaps
+        its width and height, so on a wide screen it stopped short of
+        both edges and left bare strips. A SQUARE of side
+        max(100vw, 100vh) is the fix: it is at least as wide as the
+        viewport and at least as tall, and rotating a square changes
+        neither — so it covers at any aspect ratio, with no magic
+        scale factor to outgrow.
+      */}
+      <div
         aria-hidden
-        fill
-        sizes="100vw"
-        className="rotate-90 scale-150 object-cover opacity-20"
-      />
+        className="pointer-events-none absolute top-1/2 left-1/2
+                   size-[max(100vw,100vh)] -translate-x-1/2 -translate-y-1/2 rotate-90"
+      >
+        <Image
+          src="/images/image3.jpg"
+          alt=""
+          aria-hidden
+          fill
+          sizes="100vw"
+          className="object-cover opacity-20"
+        />
+      </div>
 
       <RisoTexture />
 
