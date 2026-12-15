@@ -24,7 +24,9 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    // The browser tab reads just the name. The tagline still goes out in
+    // `description`, which is what search results and link previews use.
+    default: site.name,
     template: `%s — ${site.name}`,
   },
   description: site.description,
