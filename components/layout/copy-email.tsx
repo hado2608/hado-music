@@ -69,15 +69,25 @@ export function CopyEmail({ className }: { className?: string }) {
       type="button"
       onClick={copy}
       aria-label={`Copy email address ${site.email}`}
-      className={cn(
-        "grid cursor-pointer text-left border-b-2 border-current pb-1",
-        className,
-      )}
+      className={cn("grid cursor-pointer text-left", className)}
     >
+      {/*
+        The address, invisible, holding the button's width open so the
+        shorter "Copied!" cannot shift the layout around it.
+      */}
       <span aria-hidden className="invisible col-start-1 row-start-1">
         {site.email}
       </span>
-      <span aria-live="polite" className="col-start-1 row-start-1">
+      {/*
+        The underline lives here rather than on the button, and
+        justify-self-start keeps this span only as wide as whatever it is
+        currently showing — so the rule hugs "Copied!" instead of running
+        on to where the address used to end.
+      */}
+      <span
+        aria-live="polite"
+        className="col-start-1 row-start-1 justify-self-start border-b-2 border-current pb-1"
+      >
         {copied ? <em>Copied!</em> : site.email}
       </span>
     </button>
