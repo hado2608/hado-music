@@ -91,7 +91,26 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-serif text-2xl text-foreground transition-opacity hover:opacity-80"
+          onClick={(e) => {
+            /*
+             * Already on the home page? Next treats this as a no-op route
+             * change and leaves the scroll where it is — and now that the
+             * nav is anchor-based, "where it is" is usually partway down.
+             * So scroll up ourselves and drop the #hash, which otherwise
+             * stays in the URL and would send you back down on reload.
+             *
+             * No `behavior` on purpose: that inherits the stylesheet's
+             * scroll-behavior, so this matches the anchor links and stays
+             * gated by any reduced-motion rule rather than hard-coding a
+             * smooth scroll here.
+             */
+            if (pathname === "/") {
+              e.preventDefault();
+              window.history.replaceState(null, "", "/");
+              window.scrollTo({ top: 0 });
+            }
+          }}
+          className="font-serif text-2xl tracking-[-0.04em] text-foreground transition-opacity hover:opacity-80"
         >
           {site.name}
         </Link>
