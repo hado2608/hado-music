@@ -6,7 +6,7 @@ export const site = {
   description: "NYC-based jazz vocalist. Debut album arriving February 2027.",
   email: "hado.sings@gmail.com",
   /** Single source for metadataBase, canonical and OG URLs. */
-  url: "https://hado2608.github.io/hado-music",
+  url: "https://hadomusic.com",
   copyrightYear: 2026,
   /** Small italic line under the copyright. Leave empty to hide it. */
   footerNote: "",

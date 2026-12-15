@@ -2,10 +2,11 @@ name: Deploy to GitHub Pages
 
 # Builds a static export and publishes ./out to GitHub Pages.
 #
-# NEXT_PUBLIC_BASE_PATH must match the repo name, because the site is
-# served from hado2608.github.io/<repo>. next.config.ts reads it for
-# `basePath`, and lib/image-loader.ts and lib/utils.ts `asset()` read it
-# for every file in public/. Rename the repo and this changes too.
+# The site is served from the root of hadomusic.com, so there is no base
+# path — NEXT_PUBLIC_BASE_PATH is empty and every URL starts at "/".
+# public/CNAME is what keeps the custom domain set across deploys; delete
+# it and GitHub reverts to hado2608.github.io/hado-music, at which point
+# this would have to go back to "/hado-music" or every asset 404s.
 on:
   push:
     branches: [main]
@@ -37,7 +38,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /hado-music
+          NEXT_PUBLIC_BASE_PATH: ""
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
