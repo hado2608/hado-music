@@ -13,7 +13,6 @@ export const shows: Show[] = [
     date: "2026-10-24",
     venue: "Moondog HIFI",
     city: "Brooklyn, NY",
-    note: "with the Alvin Liao Trio",
   },
   {
     date: "2026-06-24",
