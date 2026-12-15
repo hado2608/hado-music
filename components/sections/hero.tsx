@@ -38,13 +38,14 @@ export function Hero() {
       <RisoTexture />
 
       {/*
-        Name stacked over the tagline, as one tilted block. The tagline
-        is allowed to wrap below `md`: held on one line it ran past the
-        right edge of a 375px screen.
+        Name stacked over the tagline, as one tilted block, centred over
+        the video frame. The tagline is allowed to wrap below `md`: held
+        on one line it ran past the right edge of a 375px screen.
       */}
       <div
-        className="absolute z-20 origin-left -rotate-[5deg] md:-rotate-[8.93deg]
-                   top-[28%] left-[6%] right-[6%] md:top-[30%] md:left-[44%] md:right-auto"
+        className="absolute z-20 origin-center -rotate-[5deg] md:-rotate-[8.93deg]
+                   top-[26%] left-[6%] right-[6%]
+                   md:top-[28%] md:left-1/2 md:right-auto md:-translate-x-1/2 md:text-center"
       >
         <p className="font-serif text-display leading-[0.85] text-foreground italic">
           {site.name}

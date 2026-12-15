@@ -14,6 +14,11 @@ import { asset } from "@/lib/utils";
  * `poster` carries the first paint, so the hero is never an empty hole
  * while the video loads, and it is what stands in permanently for anyone
  * who has asked their system for less motion.
+ *
+ * It is `object-contain` inside an inset box, not a full-bleed crop: the
+ * clip is portrait, and cropping it to a wide screen threw away most of
+ * the frame. Shown whole and centred, the band around it becomes a
+ * margin rather than a loss.
  */
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -32,19 +37,21 @@ export function HeroVideo() {
   }, []);
 
   return (
-    <video
-      ref={ref}
-      // eslint-disable-next-line jsx-a11y/media-has-caption -- silent, decorative
-      aria-hidden
-      autoPlay={!still}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={asset("/images/hero-poster.jpg")}
-      className="absolute inset-0 size-full object-cover object-[center_42%]"
-    >
-      <source src={asset("/videos/hero.mp4")} type="video/mp4" />
-    </video>
+    <div className="absolute inset-0 flex items-center justify-center p-5 md:p-10">
+      <video
+        ref={ref}
+        // eslint-disable-next-line jsx-a11y/media-has-caption -- silent, decorative
+        aria-hidden
+        autoPlay={!still}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={asset("/images/hero-poster.jpg")}
+        className="size-full object-contain"
+      >
+        <source src={asset("/videos/hero.mp4")} type="video/mp4" />
+      </video>
+    </div>
   );
 }
