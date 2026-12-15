@@ -19,24 +19,6 @@ a {
   text-underline-offset: 10px !important;
 }
 
-.email-copy-btn {
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  background: none;
-  border: none;
-  padding: 0 4px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.email-row:hover .email-copy-btn,
-.email-copy-btn:focus {
-  opacity: 1;
-}
-
 @keyframes riso-grain {
   0%   { transform: translate(0,    0); }
   10%  { transform: translate(-3%,  -5%); }
@@ -55,12 +37,27 @@ a {
   animation: riso-grain 1.8s steps(1) infinite;
 }
 
+/* Anchor jumps (#about, #contact) and the wordmark's scroll-to-top glide
+   instead of cutting. Set on <html> because that is the scrolling box, so
+   it covers CSS anchor navigation AND scrollTo() calls that pass no
+   explicit `behavior` — which is why site-header.tsx deliberately omits
+   one. Next's data-scroll-behavior="smooth" on <html> stops the router
+   fighting this during navigation. */
+html {
+  scroll-behavior: smooth;
+}
+
 /* A full-bleed soft-light layer repainting every 180ms, forever, is
    exactly what this setting exists to stop. The grain still shows — it
-   just holds still. */
+   just holds still. And a page that slides under you is the other half
+   of what this setting is for, so jumps go back to being instant. */
 @media (prefers-reduced-motion: reduce) {
   .riso-animated {
     animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
 

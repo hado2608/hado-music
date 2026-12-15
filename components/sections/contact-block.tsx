@@ -1,32 +1,23 @@
-"use client";
-
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { CopyEmail } from "@/components/layout/copy-email";
 import { site } from "@/content/site";
 
+/**
+ * This used to carry its own copy-to-clipboard button, a second copy of
+ * what the footer does. Both now share <CopyEmail>, so the address
+ * behaves the same wherever it appears — and the old version's bug goes
+ * with it: it never awaited the write and never caught a failure, so it
+ * said "Copied!" even when nothing reached the clipboard.
+ *
+ * The mailto button stays. Copying an address and opening a mail client
+ * are different intentions, and this is the page where both belong.
+ */
 export function ContactBlock() {
-  const [copied, setCopied] = useState(false);
-
-  function copyEmail() {
-    navigator.clipboard?.writeText(site.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
-
   return (
     <div className="max-w-[610px]">
       <p className="text-lead mb-1">For any inquiries, please email</p>
 
-      <div className="email-row mb-6 flex flex-wrap items-center gap-3">
-        <span className="text-lead font-bold">{site.email}</span>
-        <button
-          className="email-copy-btn font-sans text-sm"
-          aria-label="Copy email address"
-          onClick={copyEmail}
-        >
-          {copied ? "Copied!" : "Copy to clipboard"}
-        </button>
-      </div>
+      <CopyEmail className="text-lead mb-6 font-bold" />
 
       <Button asChild size="lg">
         <a href={`mailto:${site.email}`}>Email me</a>
