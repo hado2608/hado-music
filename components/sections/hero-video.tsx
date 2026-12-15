@@ -38,14 +38,14 @@ export function HeroVideo() {
   }, []);
 
   return (
-    <div className="absolute inset-0 flex items-center justify-center p-5 md:p-10">
+    <div className="absolute inset-0 flex items-center justify-center p-5 md:p-16">
       {/*
         Landscape from `sm` up. On a phone a 16:9 window inside a
         full-height hero is a thin band swimming in background, so the
         crop stays tallish there — still cut top and bottom off the
         portrait source, just not as hard.
       */}
-      <div className="aspect-[4/5] w-full max-w-[1500px] sm:aspect-video">
+      <div className="aspect-[4/5] w-full max-w-[1100px] sm:aspect-video">
         <video
           ref={ref}
           // eslint-disable-next-line jsx-a11y/media-has-caption -- silent, decorative
