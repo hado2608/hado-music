@@ -42,7 +42,7 @@ export const media: MediaItem[] = [
     thumbnail: "/images/media/7624907941530864910.jpg",
     w: 468,
     h: 900,
-    alt: "Ha Do talking to camera: learning scatting, part 2",
+    alt: "Ha Do singing with a pianist and band on stage at Dizzy's",
     featured: true,
   },
   {
@@ -51,7 +51,7 @@ export const media: MediaItem[] = [
     thumbnail: "/images/media/7604302076591541518.jpg",
     w: 506,
     h: 900,
-    alt: "Ha Do performing with her band at Dizzy's",
+    alt: "Ha Do talking to camera: learning scatting, part 1",
   },
   {
     type: "tiktok",
@@ -60,13 +60,5 @@ export const media: MediaItem[] = [
     w: 619,
     h: 900,
     alt: "Ha Do talking to camera: scatting journal, part 3",
-  },
-  {
-    type: "tiktok",
-    src: "https://www.tiktok.com/@hatchalatte_/video/7615036019380964622",
-    thumbnail: "/images/media/7615036019380964622.jpg",
-    w: 619,
-    h: 900,
-    alt: "Ha Do talking to camera: learning scatting, part 2",
   },
 ];
