@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { RisoTexture } from "@/components/layout/riso-texture";
+import { HeroVideo } from "./hero-video";
 import { site } from "@/content/site";
 
 /**
@@ -8,19 +9,17 @@ import { site } from "@/content/site";
  * recomposes rather than stacks on narrow screens. Rotation is
  * scale-invariant, so the angle holds at every width.
  *
+ * `data-surface` tells the header which colours to wear over this band.
  * Navigation lives in the site header, not here.
  */
 export function Hero() {
   return (
-    <section className="surface-maroon section-container bg-background relative min-h-[100svh] overflow-hidden">
-      <Image
-        src="/images/hero-photo.jpg"
-        alt={site.name}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[center_28%]"
-      />
+    <section
+      data-surface="maroon"
+      className="surface-maroon section-container bg-background relative min-h-[100svh] overflow-hidden"
+    >
+      <HeroVideo />
+
       <div
         aria-hidden
         className="absolute inset-0"
@@ -38,15 +37,19 @@ export function Hero() {
 
       <RisoTexture />
 
-      {/* Name stacked over the tagline, as one tilted block. */}
+      {/*
+        Name stacked over the tagline, as one tilted block. The tagline
+        is allowed to wrap below `md`: held on one line it ran past the
+        right edge of a 375px screen.
+      */}
       <div
         className="absolute z-20 origin-left -rotate-[5deg] md:-rotate-[8.93deg]
-                   top-[26%] left-[6%] md:top-[30%] md:left-[44%]"
+                   top-[28%] left-[6%] right-[6%] md:top-[30%] md:left-[44%] md:right-auto"
       >
-        <p className="font-serif text-display leading-[0.85] text-foreground italic whitespace-nowrap">
+        <p className="font-serif text-display leading-[0.85] text-foreground italic">
           {site.name}
         </p>
-        <h1 className="font-serif text-subhead text-foreground whitespace-nowrap">
+        <h1 className="font-serif text-subhead text-foreground text-balance md:whitespace-nowrap">
           {site.tagline}
         </h1>
       </div>

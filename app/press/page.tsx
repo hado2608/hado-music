@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Press" };
 
 export default function PressPage() {
   return (
-    <Section surface="cream" className="pt-32 min-h-[70svh]">
+    <Section surface="cream" inner>
       <Container>
         <SectionHeading as="h1">Press</SectionHeading>
 

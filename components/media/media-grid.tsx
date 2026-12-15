@@ -1,4 +1,5 @@
 import { MediaCard } from "./media-card";
+import { Reveal } from "@/components/layout/reveal";
 import type { MediaItem } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function MediaGrid({
 
   return (
     <div className={cn("columns-1 gap-5 sm:columns-2 lg:columns-3", className)}>
-      {items.map((item) => (
+      {items.map((item, i) => (
         <div key={item.src} className="mb-5 break-inside-avoid">
           <MediaCard item={item} />
         </div>

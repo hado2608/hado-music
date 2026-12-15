@@ -17,10 +17,22 @@ import { Container } from "./container";
 import { cn } from "@/lib/utils";
 import { site, socials, visibleNav } from "@/content/site";
 
+const SURFACES = {
+  maroon: "surface-maroon",
+  cream: "surface-cream",
+  charcoal: "surface-charcoal",
+  teal: "surface-teal",
+} as const;
+
+type Surface = keyof typeof SURFACES;
+
+const HEADER_H = 64; // h-16
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [surface, setSurface] = useState<Surface>("maroon");
   const items = visibleNav();
 
   // Transparent over the hero, solid once the page moves.
@@ -31,12 +43,46 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /*
+   * Take the colours of whatever band is behind the header.
+   *
+   * Everything here is drawn from surface tokens — text-foreground,
+   * bg-background, border-border — so swapping the one surface class is
+   * the whole fix for cream-on-cream text over the light sections.
+   *
+   * The observer watches a one-pixel sliver at the header's own height:
+   * `-64px` off the top, `-100%` off the bottom. Exactly one band can
+   * cross that line, and it is the band the header is sitting on.
+   */
+  useEffect(() => {
+    const bands = document.querySelectorAll<HTMLElement>("[data-surface]");
+    if (bands.length === 0) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const next = entry.target.getAttribute("data-surface");
+          if (next && next in SURFACES) setSurface(next as Surface);
+        }
+      },
+      { rootMargin: `-${HEADER_H}px 0px -100% 0px`, threshold: 0 },
+    );
+    bands.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, [pathname]);
+
   useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header
       className={cn(
-        "surface-maroon fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        SURFACES[surface],
+        // `text-foreground` on the header itself, not just on the links:
+        // the surface class only redefines the tokens. Without this the
+        // menu button inherits <body>'s colour and goes cream-on-cream
+        // over the light bands.
+        "fixed inset-x-0 top-0 z-50 text-foreground transition-colors duration-300",
         scrolled
           ? "bg-background/95 border-border border-b backdrop-blur"
           : "bg-transparent",
@@ -76,7 +122,7 @@ export function SiteHeader() {
               <Menu className="size-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="surface-maroon bg-background">
+          <SheetContent side="right" className={cn(SURFACES[surface], "bg-background")}>
             <SheetHeader>
               <SheetTitle className="font-serif text-3xl text-foreground">
                 {site.name}

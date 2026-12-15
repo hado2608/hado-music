@@ -58,9 +58,9 @@ export default function ShowsPage() {
   const past = pastShows();
 
   return (
-    <Section surface="maroon" className="pt-32 min-h-[70svh]">
+    <Section surface="maroon" inner>
       <Container>
-        <SectionHeading as="h1" star="pink">Shows</SectionHeading>
+        <SectionHeading as="h1" star="accent">Shows</SectionHeading>
 
         {upcoming.length > 0 ? (
           <div className="flex flex-col gap-4">

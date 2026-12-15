@@ -1,4 +1,5 @@
 import { Section } from "@/components/layout/section";
+import { Reveal } from "@/components/layout/reveal";
 import { Container } from "@/components/layout/container";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { upcomingShows, pastShows } from "@/content/shows";
@@ -12,9 +13,20 @@ const day = (iso: string) =>
   });
 
 /** One row: date in serif on the left, then venue, then city. */
-function DateRow({ show, past = false }: { show: Show; past?: boolean }) {
+function DateRow({
+  show,
+  past = false,
+  delay = 0,
+}: {
+  show: Show;
+  past?: boolean;
+  delay?: number;
+}) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-current/20 py-3 last:border-b">
+    <Reveal
+      delay={delay}
+      className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-current/20 py-3 last:border-b"
+    >
       <span
         className={`font-serif text-lead w-full shrink-0 sm:w-[11rem] ${past ? "opacity-70" : ""}`}
       >
@@ -38,7 +50,7 @@ function DateRow({ show, past = false }: { show: Show; past?: boolean }) {
           Tickets
         </a>
       )}
-    </div>
+    </Reveal>
   );
 }
 
@@ -56,8 +68,12 @@ export function Dates() {
       <Container>
         <SectionHeading>Dates</SectionHeading>
 
-        {upcoming.map((show) => (
-          <DateRow key={`${show.date}-${show.venue}`} show={show} />
+        {upcoming.map((show, i) => (
+          <DateRow
+            key={`${show.date}-${show.venue}`}
+            show={show}
+            delay={i * 70}
+          />
         ))}
 
         {past.length > 0 && (
@@ -65,8 +81,13 @@ export function Dates() {
             <div className="font-sans mb-2 text-xs font-bold tracking-[0.12em] uppercase opacity-70">
               Previously
             </div>
-            {past.map((show) => (
-              <DateRow key={`${show.date}-${show.venue}`} show={show} past />
+            {past.map((show, i) => (
+              <DateRow
+                key={`${show.date}-${show.venue}`}
+                show={show}
+                past
+                delay={i * 70}
+              />
             ))}
           </div>
         )}

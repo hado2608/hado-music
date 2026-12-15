@@ -10,7 +10,7 @@ export default function MusicPage() {
   return (
     <>
       {hasAlbum() && (
-        <Section surface="cream" className="pt-32">
+        <Section surface="cream" inner>
           <Container>
             <SectionHeading as="h1">{album.title}</SectionHeading>
             {album.blurb && <p className="text-body max-w-[60ch]">{album.blurb}</p>}

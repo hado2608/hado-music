@@ -16,19 +16,30 @@ const surfaces: Record<Surface, string> = {
  */
 export function Section({
   surface = "maroon",
+  inner = false,
   className,
   children,
   ...props
-}: React.ComponentProps<"section"> & { surface?: Surface }) {
+}: React.ComponentProps<"section"> & {
+  surface?: Surface;
+  /** A page's own top section: adds clearance for the fixed header. */
+  inner?: boolean;
+}) {
   return (
     <section
+      data-surface={surface}
       className={cn(
         surfaces[surface],
         "section-container relative scroll-mt-20 bg-background text-foreground",
-        // Each band fills the viewport. `flex-col justify-center` centres
-        // short content; taller content just grows past 100svh.
-        "flex min-h-svh flex-col justify-center",
+        // Full-viewport bands from `md` up only. On a phone a forced
+        // 100svh leaves half-empty bands, and — worse — it can leave a
+        // short page a few pixels taller than the screen, which makes
+        // mobile browsers fight their own collapsing toolbar and snap
+        // the page back to the top. Sized to content, that cannot happen.
+        "flex flex-col justify-center md:min-h-svh",
         "py-16 md:py-24",
+        // Inner pages start under the fixed header.
+        inner && "pt-28 md:pt-32",
         className,
       )}
       {...props}

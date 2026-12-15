@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
-    <Section surface="teal" className="pt-32 min-h-[70svh]">
+    <Section surface="teal" inner>
       <Container>
         <SectionHeading as="h1">Contact</SectionHeading>
         <ContactBlock />

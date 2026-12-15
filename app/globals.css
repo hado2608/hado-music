@@ -55,6 +55,15 @@ a {
   animation: riso-grain 1.8s steps(1) infinite;
 }
 
+/* A full-bleed soft-light layer repainting every 180ms, forever, is
+   exactly what this setting exists to stop. The grain still shows — it
+   just holds still. */
+@media (prefers-reduced-motion: reduce) {
+  .riso-animated {
+    animation: none;
+  }
+}
+
 @theme inline {
   --font-heading: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
